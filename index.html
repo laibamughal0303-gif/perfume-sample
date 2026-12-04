@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laiba Mughal — Luxury Brand Identity, Perfume &amp; Packaging Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display) & Plus Jakarta Sans (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF8F5',
+            ivory: '#F3EFE8',
+            obsidian: '#141716',
+            emeraldDeep: '#132620',
+            champagne: '#B89558',
+            champagneLight: '#D9C091',
+            slateWarm: '#5C5A55',
+          },
+          boxShadow: {
+            'atelier': '0 24px 60px -15px rgba(20, 23, 22, 0.12)',
+            'card': '0 10px 30px -10px rgba(20, 23, 22, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle paper grain & metallic foil shimmer accents */
+    body {
+      background-color: #FAF8F5;
+      color: #141716;
+      overflow-x: hidden;
+    }
+
+    .foil-text {
+      background: linear-gradient(135deg, #9C793E 0%, #E7CE9B 35%, #A68246 65%, #F2DCB0 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerGold 5s linear infinite;
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Luxurious smooth floating animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.6deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Infinite luxury ticker marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold shimmer sweep on buttons & cards */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: all 0.7s ease;
+    }
+    .shimmer-btn:hover::after {
+      left: 130%;
+    }
+
+    .foil-border {
+      border-image: linear-gradient(135deg, #9C793E, #E5CA96, #9C793E) 1;
+    }
+
+    /* Realistic bottle & box lighting gradients for mockup studio */
+    .vessel-amber {
+      background: radial-gradient(circle at 30% 25%, #8c4a1c 0%, #4b2208 55%, #230e02 100%);
+    }
+    .vessel-emerald {
+      background: radial-gradient(circle at 30% 25%, #235243 0%, #102b22 55%, #071410 100%);
+    }
+    .vessel-frosted {
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #e4e2dd 55%, #c7c4bc 100%);
+    }
+    .vessel-obsidian {
+      background: radial-gradient(circle at 30% 25%, #383b3a 0%, #191b1a 55%, #0b0c0c 100%);
+    }
+
+    /* Label paper stock textures */
+    .paper-cotton {
+      background-color: #FAF7F0;
+      background-image: radial-gradient(rgba(180, 165, 140, 0.14) 1px, transparent 0);
+      background-size: 6px 6px;
+      color: #181816;
+    }
+    .paper-charcoal {
+      background-color: #181A19;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+      background-size: 6px 6px;
+      color: #F6F3EC;
+    }
+    .paper-sage {
+      background-color: #E3E7DF;
+      background-image: radial-gradient(rgba(40, 55, 42, 0.07) 1px, transparent 0);
+      background-size: 6px 6px;
+      color: #18241C;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7BEA9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B89558;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/20 selection:text-obsidian">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-obsidian/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-full border border-champagne flex items-center justify-center font-serif text-lg font-semibold text-obsidian group-hover:bg-obsidian group-hover:text-champagneLight transition-all duration-300 shadow-sm">
+          LM
+        </span>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl tracking-wide font-semibold block leading-none">Laiba Mughal</span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-slateWarm block mt-1">Luxury Brand &amp; Perfume Packaging</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-obsidian/80">
+        <a href="#work" class="hover:text-champagne transition-colors">Perfume &amp; Packaging</a>
+        <a href="#studio" class="hover:text-champagne transition-colors">Label Studio</a>
+        <a href="#craft" class="hover:text-champagne transition-colors">Print Craft</a>
+        <a href="#contact" class="shimmer-btn px-5 py-2.5 rounded-full bg-obsidian text-alabaster hover:bg-emeraldDeep transition-colors">
+          Hire Laiba
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-obsidian/15 text-obsidian">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-alabaster border-b border-obsidian/10 px-6 py-5 space-y-4">
+      <a href="#work" class="block text-xs uppercase tracking-[0.2em] py-1">Perfume &amp; Packaging</a>
+      <a href="#studio" class="block text-xs uppercase tracking-[0.2em] py-1">Interactive Label Studio</a>
+      <a href="#craft" class="block text-xs uppercase tracking-[0.2em] py-1">Print &amp; Finishes</a>
+      <a href="#contact" class="inline-block px-5 py-2.5 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.2em]">Commission a Project</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-12 pb-20 sm:pt-18 sm:pb-28 border-b border-obsidian/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7 space-y-7 reveal-up is-visible">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-ivory border border-champagne/40 text-xs uppercase tracking-[0.2em] text-emeraldDeep font-medium">
+          <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+          Laiba Mughal • Luxury Brand &amp; Packaging Designer
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-medium leading-[1.06] tracking-tight text-obsidian">
+          Crafting <span class="italic font-normal foil-text">haute parfumerie</span> labels &amp; timeless brand identities.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slateWarm max-w-2xl leading-relaxed font-light">
+          I am <strong class="font-medium text-obsidian">Laiba Mughal</strong>—a visual identity and luxury packaging designer specializing in bespoke fragrance flacons, gold-foiled cotton labels, rigid collector boxes, and modern brand refreshes that captivate at first glance.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#work" class="shimmer-btn px-7 py-3.5 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.2em] font-medium hover:bg-emeraldDeep transition-all shadow-card">
+            Explore Perfume Portfolio
+          </a>
+          <a href="#studio" class="px-7 py-3.5 rounded-full border border-obsidian/25 text-obsidian text-xs uppercase tracking-[0.2em] font-medium hover:border-champagne hover:text-champagne transition-all">
+            Customize Perfume Label
+          </a>
+        </div>
+
+        <!-- Key Metrics / Credentials -->
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-obsidian/10 max-w-xl">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Haute</p>
+            <p class="text-xs text-slateWarm mt-1">Parfumerie &amp; Flacon Labels</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">140+ SKUs</p>
+            <p class="text-xs text-slateWarm mt-1">Press-Ready Dielines</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">24K Foil</p>
+            <p class="text-xs text-slateWarm mt-1">Emboss &amp; Cotton Stocks</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Real Perfume Photography + Floating Bespoke Label Card -->
+      <div class="lg:col-span-5 reveal-up is-visible">
+        <div class="relative rounded-3xl bg-emeraldDeep p-5 sm:p-6 text-alabaster shadow-atelier overflow-hidden border border-champagne/40 group">
+          <!-- Real Luxury Perfume Bottle Photo with Smooth Zoom on Hover -->
+          <div class="relative h-[430px] sm:h-[470px] rounded-2xl overflow-hidden bg-obsidian">
+            <img
+              src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.src='https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1000'"
+              alt="Luxury Glass Perfume Bottle Designed by Laiba Mughal"
+              class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-1000 ease-out"
+            />
+            <!-- Editorial Dark Vignette Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-obsidian/30"></div>
+
+            <!-- Top Floating Badge -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-alabaster/90">
+              <span class="px-3 py-1 rounded-full bg-obsidian/65 backdrop-blur-md border border-champagne/40">Signature Collection</span>
+              <span class="px-3 py-1 rounded-full bg-obsidian/65 backdrop-blur-md border border-white/15">Extrait de Parfum</span>
+            </div>
+
+            <!-- Floating Bespoke Perfume Label Spec Card -->
+            <div class="animate-float absolute bottom-4 left-4 right-4 rounded-2xl bg-alabaster/95 backdrop-blur-md text-obsidian p-4 sm:p-5 border border-champagne shadow-2xl">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[9px] uppercase tracking-[0.28em] text-champagne font-semibold">Bespoke Label &amp; Flacon</p>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-obsidian mt-0.5">
+                    L’OR DE LAIBA — NO. 01
+                  </h2>
+                  <p class="text-[11px] text-slateWarm mt-0.5">300 GSM Cotton Rag • Hot Champagne Foil • Sculpted Glass</p>
+                </div>
+                <a href="#work" class="shrink-0 w-10 h-10 rounded-full bg-obsidian text-champagneLight flex items-center justify-center hover:bg-emeraldDeep transition-colors" aria-label="View Collection">
+                  →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Luxury Craft Marquee -->
+  <div class="bg-obsidian text-champagneLight py-3.5 border-b border-champagne/25 overflow-hidden select-none">
+    <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.28em] font-medium">
+      <span>Laiba Mughal Studio</span>
+      <span class="text-champagne">✦</span>
+      <span>Haute Parfumerie Labels</span>
+      <span class="text-champagne">✦</span>
+      <span>24K Hot-Foil Stamping</span>
+      <span class="text-champagne">✦</span>
+      <span>Brand Visual Identity Refresh</span>
+      <span class="text-champagne">✦</span>
+      <span>Multi-Level Blind Embossing</span>
+      <span class="text-champagne">✦</span>
+      <span>Rigid Collector Boxes</span>
+      <span class="text-champagne">✦</span>
+      <span>Press-Ready Dieline Mechanicals</span>
+      <span class="text-champagne">✦</span>
+      <!-- Duplicate for seamless loop -->
+      <span>Laiba Mughal Studio</span>
+      <span class="text-champagne">✦</span>
+      <span>Haute Parfumerie Labels</span>
+      <span class="text-champagne">✦</span>
+      <span>24K Hot-Foil Stamping</span>
+      <span class="text-champagne">✦</span>
+      <span>Brand Visual Identity Refresh</span>
+      <span class="text-champagne">✦</span>
+      <span>Multi-Level Blind Embossing</span>
+      <span class="text-champagne">✦</span>
+      <span>Rigid Collector Boxes</span>
+      <span class="text-champagne">✦</span>
+      <span>Press-Ready Dieline Mechanicals</span>
+      <span class="text-champagne">✦</span>
+    </div>
+  </div>
+
+  <!-- Curated Case Studies Section -->
+  <section id="work" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold mb-2">Portfolio by Laiba Mughal</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian">Perfume &amp; Luxury Packaging Works</h2>
+        </div>
+
+        <!-- Interactive Category Filter Pills -->
+        <div id="filterBar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-obsidian text-alabaster transition-all">
+            All Designs (04)
+          </button>
+          <button data-filter="perfume" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-obsidian/80 hover:bg-obsidian/10 transition-all">
+            Luxury Perfumes
+          </button>
+          <button data-filter="skincare" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-obsidian/80 hover:bg-obsidian/10 transition-all">
+            Skincare &amp; Elixirs
+          </button>
+          <button data-filter="rebrand" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-obsidian/80 hover:bg-obsidian/10 transition-all">
+            Brand Identity Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Study Grid -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-8 lg:gap-10">
+        <!-- Cards injected dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Label & Packaging Customizer Studio -->
+  <section id="studio" class="py-20 sm:py-28 bg-ivory border-y border-obsidian/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="max-w-2xl mb-12 reveal-up">
+        <p class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold mb-2">Interactive Packaging Sandbox</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian">Live Perfume Label &amp; Finish Studio</h2>
+        <p class="text-slateWarm text-sm sm:text-base mt-3 leading-relaxed">
+          Customize bottle glass tones, cotton label stocks, and metallic hot-foil stamping in real time to experience Laiba Mughal’s approach to luxury perfume packaging.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal-up">
+        <!-- Left Controls Panel -->
+        <div class="lg:col-span-5 bg-alabaster rounded-3xl p-6 sm:p-8 border border-obsidian/10 shadow-card flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div>
+              <label for="brandInput" class="block text-[11px] uppercase tracking-[0.2em] text-slateWarm font-semibold mb-2">
+                Perfume House / Brand Name
+              </label>
+              <input id="brandInput" type="text" maxlength="20" value="LAIBA MUGHAL"
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-obsidian/15 font-serif text-lg tracking-wider focus:outline-none focus:border-champagne" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="productInput" class="block text-[11px] uppercase tracking-[0.2em] text-slateWarm font-semibold mb-2">
+                  Fragrance Name
+                </label>
+                <input id="productInput" type="text" maxlength="26" value="Velvet Oud & Saffron"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-obsidian/15 text-sm focus:outline-none focus:border-champagne" />
+              </div>
+              <div>
+                <label for="volumeInput" class="block text-[11px] uppercase tracking-[0.2em] text-slateWarm font-semibold mb-2">
+                  Concentration &amp; Volume
+                </label>
+                <input id="volumeInput" type="text" maxlength="26" value="EXTRAIT DE PARFUM • 100 ML"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-obsidian/15 text-xs tracking-wider focus:outline-none focus:border-champagne" />
+              </div>
+            </div>
+
+            <!-- Vessel / Packaging Material -->
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.2em] text-slateWarm font-semibold mb-2.5">
+                Flacon Glass Finish
+              </span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="vesselSelector">
+                <button type="button" data-vessel="vessel-amber" class="vessel-btn active px-3 py-2 rounded-xl border border-champagne bg-obsidian text-alabaster text-xs font-medium">
+                  Amber Glass
+                </button>
+                <button type="button" data-vessel="vessel-emerald" class="vessel-btn px-3 py-2 rounded-xl border border-obsidian/15 bg-ivory text-obsidian text-xs font-medium">
+                  Emerald Glass
+                </button>
+                <button type="button" data-vessel="vessel-frosted" class="vessel-btn px-3 py-2 rounded-xl border border-obsidian/15 bg-ivory text-obsidian text-xs font-medium">
+                  Crystal Mist
+                </button>
+                <button type="button" data-vessel="vessel-obsidian" class="vessel-btn px-3 py-2 rounded-xl border border-obsidian/15 bg-ivory text-obsidian text-xs font-medium">
+                  Noir Flacon
+                </button>
+              </div>
+            </div>
+
+            <!-- Label Paper Stock -->
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.2em] text-slateWarm font-semibold mb-2.5">
+                Label Paper Stock
+              </span>
+              <div class="grid grid-cols-3 gap-2" id="paperSelector">
+                <button type="button" data-paper="paper-cotton" class="paper-btn active px-3 py-2 rounded-xl border border-champagne bg-obsidian text-alabaster text-xs font-medium">
+                  Ivory Cotton
+                </button>
+                <button type="button" data-paper="paper-charcoal" class="paper-btn px-3 py-2 rounded-xl border border-obsidian/15 bg-ivory text-obsidian text-xs font-medium">
+                  Noir Felt
+                </button>
+                <button type="button" data-paper="paper-sage" class="paper-btn px-3 py-2 rounded-xl border border-obsidian/15 bg-ivory text-obsidian text-xs font-medium">
+                  Botanical Sage
+                </button>
+              </div>
+            </div>
+
+            <!-- Hot Foil Accent -->
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.2em] text-slateWarm font-semibold mb-2.5">
+                Hot-Foil Stamping Accent
+              </span>
+              <div class="flex flex-wrap gap-3" id="foilSelector">
+                <button type="button" data-foil="#B89558" data-foil-name="Champagne Gold" class="foil-btn active flex items-center gap-2 px-3.5 py-2 rounded-full border border-champagne bg-ivory text-xs font-medium">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#B89558]"></span> Champagne Gold
+                </button>
+                <button type="button" data-foil="#C27D63" data-foil-name="Rose Copper" class="foil-btn flex items-center gap-2 px-3.5 py-2 rounded-full border border-obsidian/15 bg-ivory text-xs font-medium">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#C27D63]"></span> Rose Copper
+                </button>
+                <button type="button" data-foil="#8E9B9E" data-foil-name="Brushed Silver" class="foil-btn flex items-center gap-2 px-3.5 py-2 rounded-full border border-obsidian/15 bg-ivory text-xs font-medium">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#8E9B9E]"></span> Brushed Silver
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-obsidian/10 flex items-center justify-between text-xs text-slateWarm">
+            <span id="specReadout">Spec: Amber Glass • Ivory Cotton • Champagne Gold Foil</span>
+            <button type="button" id="resetStudioBtn" class="text-obsidian font-medium underline underline-offset-4 hover:text-champagne">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Mockup Stage with Real Perfume Backdrop -->
+        <div class="lg:col-span-7 rounded-3xl p-6 sm:p-12 flex flex-col items-center justify-center relative overflow-hidden border border-obsidian/15 min-h-[480px]">
+          <!-- Soft-focus luxury perfume studio background photo -->
+          <img
+            src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.style.display='none'"
+            alt="Luxury Perfume Studio Backdrop"
+            class="absolute inset-0 w-full h-full object-cover opacity-30 scale-105 pointer-events-none"
+          />
+          <div class="absolute inset-0 bg-gradient-to-br from-[#EAE4D9]/90 via-[#DFD7C8]/85 to-[#CFC5B3]/90 pointer-events-none"></div>
+
+          <div class="relative z-10 w-full flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-obsidian/70 mb-4">
+            <span>Live Flacon &amp; Foil Simulation</span>
+            <span>Laiba Mughal Atelier</span>
+          </div>
+
+          <!-- Interactive Vessel + Applied Label -->
+          <div class="relative z-10 flex flex-col items-center my-auto pt-2 animate-float">
+            <!-- Luxury Weighted Perfume Cap -->
+            <div class="w-14 h-9 rounded-t-md bg-gradient-to-r from-[#141615] via-[#3A3E3C] to-[#111312] shadow-md border-t border-white/15"></div>
+            <div id="mockCollar" class="w-16 h-3.5 rounded-sm shadow" style="background-color: #B89558;"></div>
+            <!-- Shoulder -->
+            <div id="mockShoulder" class="w-48 sm:w-56 h-10 rounded-t-[2rem] vessel-amber transition-all duration-300 border-t border-white/25"></div>
+            <!-- Main Vessel Cylinder -->
+            <div id="mockBody" class="w-48 sm:w-56 h-64 sm:h-72 rounded-b-3xl vessel-amber shadow-atelier transition-all duration-300 flex items-center justify-center px-5 py-6 relative">
+              <!-- Specular Glass Highlight -->
+              <div class="absolute inset-y-2 left-3 w-3 rounded-full bg-white/15 blur-[1px] pointer-events-none"></div>
+
+              <!-- Die-Cut Tactile Label -->
+              <div id="mockLabel" class="w-full h-52 sm:h-56 paper-cotton rounded-md shadow-xl p-5 flex flex-col justify-between text-center transition-all duration-300 relative border" style="border-color: #B89558;">
+                <!-- Inner Hairline Foil Frame -->
+                <div id="mockInnerFrame" class="absolute inset-2 border pointer-events-none opacity-65" style="border-color: #B89558;"></div>
+
+                <div class="relative z-10 pt-1">
+                  <p id="mockKicker" class="text-[8px] uppercase tracking-[0.32em] font-semibold" style="color: #B89558;">
+                    HAUTE PARFUMERIE
+                  </p>
+                  <h3 id="mockBrandText" class="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] mt-1 leading-tight">
+                    LAIBA MUGHAL
+                  </h3>
+                </div>
+
+                <div class="relative z-10 my-auto py-2 border-y border-current/15">
+                  <p id="mockProductText" class="font-serif italic text-base sm:text-lg leading-snug">
+                    Velvet Oud &amp; Saffron
+                  </p>
+                  <p class="text-[8px] uppercase tracking-[0.2em] opacity-70 mt-1">
+                    Privé Collection • No. 07
+                  </p>
+                </div>
+
+                <div class="relative z-10 pb-0.5">
+                  <p id="mockVolumeText" class="text-[8px] uppercase tracking-[0.22em] opacity-80 font-medium">
+                    EXTRAIT DE PARFUM • 100 ML
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Ground Contact Shadow -->
+            <div class="w-48 h-4 bg-obsidian/25 rounded-full blur-md mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Print Craft & Design Process Section -->
+  <section id="craft" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="max-w-2xl mb-14 reveal-up">
+        <p class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold mb-2">From Concept to Press</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian">Precision Print &amp; Identity Architecture</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-up">
+        <div class="p-7 rounded-2xl bg-ivory/70 border border-obsidian/10 hover:border-champagne/60 hover:-translate-y-1.5 transition-all duration-300 space-y-3">
+          <span class="font-serif italic text-3xl text-champagne">01.</span>
+          <h3 class="font-serif text-2xl font-semibold text-obsidian">Brand Identity Refresh</h3>
+          <p class="text-sm text-slateWarm leading-relaxed">
+            Auditing existing brand equity to craft bespoke serif wordmarks, monograms, and curated color palettes built for modern luxury positioning.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-ivory/70 border border-obsidian/10 hover:border-champagne/60 hover:-translate-y-1.5 transition-all duration-300 space-y-3">
+          <span class="font-serif italic text-3xl text-champagne">02.</span>
+          <h3 class="font-serif text-2xl font-semibold text-obsidian">Perfume &amp; Label Design</h3>
+          <p class="text-sm text-slateWarm leading-relaxed">
+            Balancing front-of-flacon elegance with back-of-pack regulatory clarity, fragrance notes hierarchy, and batch coding across multi-SKU lines.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-ivory/70 border border-obsidian/10 hover:border-champagne/60 hover:-translate-y-1.5 transition-all duration-300 space-y-3">
+          <span class="font-serif italic text-3xl text-champagne">03.</span>
+          <h3 class="font-serif text-2xl font-semibold text-obsidian">Tactile Print Finishes</h3>
+          <p class="text-sm text-slateWarm leading-relaxed">
+            Specifying hot-foil stamping, multi-level blind embossing, spot UV varnish, and uncoated cotton stocks that invite physical touch.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-ivory/70 border border-obsidian/10 hover:border-champagne/60 hover:-translate-y-1.5 transition-all duration-300 space-y-3">
+          <span class="font-serif italic text-3xl text-champagne">04.</span>
+          <h3 class="font-serif text-2xl font-semibold text-obsidian">Prepress &amp; Dielines</h3>
+          <p class="text-sm text-slateWarm leading-relaxed">
+            Delivering error-free Illustrator &amp; InDesign mechanicals with exact bleed margins, Pantone spot separations, and 3D photorealistic mockups.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Hire Section -->
+  <section id="contact" class="py-20 sm:py-28 bg-emeraldDeep text-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-12 items-start reveal-up">
+      <div class="lg:col-span-6 space-y-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-champagneLight font-semibold">Laiba Mughal • Available for Roles &amp; Commissions</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium leading-tight">
+          Let’s craft unforgettable perfume &amp; brand packaging together.
+        </h2>
+        <p class="text-alabaster/75 text-base leading-relaxed max-w-xl font-light">
+          Looking for a dedicated graphic designer to refresh your brand’s visual identity or design luxury labels and rigid boxes? Reach out directly to discuss your vision.
+        </p>
+
+        <div class="space-y-3 pt-4 text-sm">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-champagneLight uppercase tracking-[0.2em] text-xs w-24">Direct Email</span>
+            <span id="emailText" class="font-medium">laiba.mughal@atelierdesign.com</span>
+            <button type="button" id="copyEmailBtn" class="px-3 py-1 rounded-full border border-champagne/40 text-[11px] uppercase tracking-wider text-champagneLight hover:bg-champagne hover:text-obsidian transition-colors">
+              Copy
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-champagneLight uppercase tracking-[0.2em] text-xs w-24">Expertise</span>
+            <span class="text-alabaster/85">Adobe Illustrator • InDesign • Photoshop • Luxury Packaging</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-champagneLight uppercase tracking-[0.2em] text-xs w-24">Designer</span>
+            <span class="text-alabaster/85">Laiba Mughal — Brand Identity &amp; Packaging Specialist</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Inquiry Form -->
+      <div class="lg:col-span-6 bg-alabaster text-obsidian rounded-3xl p-7 sm:p-10 shadow-atelier">
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold mb-2">Connect with Laiba Mughal</h3>
+        <p class="text-xs text-slateWarm mb-6">Share your brand identity refresh, perfume packaging project, or job opportunity.</p>
+
+        <form id="inquiryForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientName" class="block text-[11px] uppercase tracking-[0.18em] text-slateWarm font-semibold mb-1.5">Your Name</label>
+              <input id="clientName" type="text" required placeholder="Your Full Name"
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-obsidian/15 text-sm focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label for="clientEmail" class="block text-[11px] uppercase tracking-[0.18em] text-slateWarm font-semibold mb-1.5">Email Address</label>
+              <input id="clientEmail" type="email" required placeholder="name@luxurybrand.com"
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-obsidian/15 text-sm focus:outline-none focus:border-champagne" />
+            </div>
+          </div>
+
+          <div>
+            <label for="projectScope" class="block text-[11px] uppercase tracking-[0.18em] text-slateWarm font-semibold mb-1.5">Project / Role Scope</label>
+            <select id="projectScope" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-obsidian/15 text-sm focus:outline-none focus:border-champagne">
+              <option>Brand Visual Identity Refresh</option>
+              <option>Luxury Perfume Bottle &amp; Label Design</option>
+              <option>Rigid Box &amp; Structural Packaging System</option>
+              <option>Graphic Designer Job / Studio Opportunity</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="projectBrief" class="block text-[11px] uppercase tracking-[0.18em] text-slateWarm font-semibold mb-1.5">Project Details &amp; Timeline</label>
+            <textarea id="projectBrief" rows="3" required placeholder="Tell Laiba about your brand, perfume line, or design requirements..."
+              class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-obsidian/15 text-sm focus:outline-none focus:border-champagne"></textarea>
+          </div>
+
+          <button type="submit" class="shimmer-btn w-full py-3.5 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.22em] font-medium hover:bg-emeraldDeep transition-colors">
+            Send Message to Laiba Mughal
+          </button>
+
+          <div id="formFeedback" class="hidden p-3.5 rounded-xl bg-emeraldDeep/10 border border-emeraldDeep/20 text-emeraldDeep text-xs text-center font-medium">
+            Thank you — your message has been sent to Laiba Mughal. Expect a reply within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-alabaster/60 py-8 border-t border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-serif text-base text-alabaster">Laiba Mughal — Luxury Brand Identity &amp; Perfume Packaging</p>
+      <p>© 2026 Laiba Mughal. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-alabaster text-obsidian w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-champagne/40 relative">
+      <button id="closeModalBtn" aria-label="Close Case Study" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-obsidian text-alabaster flex items-center justify-center hover:bg-champagne transition-colors">
+        ✕
+      </button>
+
+      <div id="modalBody" class="p-6 sm:p-10 clear-both">
+        <!-- Populated dynamically when a user inspects a case study -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-obsidian text-alabaster text-xs uppercase tracking-[0.18em] shadow-xl border border-champagne/40">
+    Email copied to clipboard
+  </div>
+
+  <script>
+    // Curated Luxury Perfume & Packaging Case Studies with Real High-Resolution Photography
+    const caseStudies = [
+      {
+        id: 'oud-royale-parfum',
+        title: 'Oud Royale — Privé Parfumerie',
+        subtitle: 'Sculpted Glass Flacon Label & Gold-Foiled Rigid Collector Box',
+        categories: ['perfume', 'rebrand'],
+        categoryLabel: 'Luxury Perfume & Identity',
+        year: '2026',
+        client: 'Maison Oud Royale',
+        imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=85',
+        fallbackUrl: 'https://images.pexels.com/photos/1961795/pexels-photo-1961795.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        labelTag: 'EXTRAIT DE PARFUM • NO. 01',
+        labelTitle: 'OUD ROYALE',
+        summary: 'A complete visual identity refresh and bespoke front-and-back flacon labeling system for an artisanal Arabian-French fragrance house.',
+        challenge: 'Elevating the brand’s shelf presence in luxury perfumeries through high-contrast serif typography, generous negative space, and tactile 24K gold foil detailing.',
+        typography: {
+          display: 'Cormorant Garamond SemiBold (Tracked +160)',
+          body: 'Plus Jakarta Sans Light & Micro-Engraved Batch Specs'
+        },
+        palette: [
+          { name: 'Obsidian Noir', hex: '#141515' },
+          { name: 'Champagne Gold', hex: '#C4A05E' },
+          { name: 'Warm Alabaster', hex: '#FAF6EE' },
+          { name: 'Smoked Amber', hex: '#5A2B0C' }
+        ],
+        finishes: [
+          '300 GSM Uncoated Italian Cotton Label Stock',
+          '24K Champagne Gold Hot-Foil Stamping',
+          'Multi-Level Blind Embossed Crest Emblem',
+          'Alcohol & Oil-Resistant Matte Barrier Varnish'
+        ]
+      },
+      {
+        id: 'velvet-rose-elixir',
+        title: 'Rose de Mai — Haute Fragrance',
+        subtitle: 'Minimalist Crystal Flacon Labeling & Textured Sleeve System',
+        categories: ['perfume'],
+        categoryLabel: 'Haute Parfumerie',
+        year: '2026',
+        client: 'Atelier Grasse Botanique',
+        imageUrl: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=85',
+        fallbackUrl: 'https://images.pexels.com/photos/3059609/pexels-photo-3059609.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        labelTag: 'EAU DE PARFUM • GRASSE',
+        labelTitle: 'ROSE DE MAI',
+        summary: 'Delicate architectural labeling and rigid folding carton packaging designed for a limited-harvest Damask and May Rose perfume collection.',
+        challenge: 'Balancing translucent crystal glass purity with an understated, tactile cotton label that feels timeless and editorial.',
+        typography: {
+          display: 'Cormorant Garamond Editorial Capitals',
+          body: 'Clean Geometric Sans-Serif Note Breakdown'
+        },
+        palette: [
+          { name: 'Blush Ivory', hex: '#F5ECE8' },
+          { name: 'Rose Copper Foil', hex: '#C27D63' },
+          { name: 'Deep Charcoal', hex: '#1B1C1B' },
+          { name: 'Petal Quartz', hex: '#DFC5BE' }
+        ],
+        finishes: [
+          'Textured Laid Cotton Paper with Deckled Edge Feel',
+          'Rose Copper Metallic Foil Border Rule',
+          'Debossed Botanical Monogram on Box Lid',
+          'Custom Die-Cut Neck Collar Seal'
+        ]
+      },
+      {
+        id: 'nocturne-amber-scent',
+        title: 'Nocturne No. 09 — Botanical Cologne',
+        subtitle: 'Apothecary Amber Glass Bottle Labels & Gift Coffret',
+        categories: ['perfume', 'skincare'],
+        categoryLabel: 'Perfume & Botanical Elixir',
+        year: '2025',
+        client: 'Vespera Apothecary',
+        imageUrl: 'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=1000&q=85',
+        fallbackUrl: 'https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        labelTag: 'COLOGNE INTENSE • 100 ML',
+        labelTitle: 'NOCTURNE 09',
+        summary: 'Apothecary-inspired luxury perfume and botanical oil packaging combining UV-protective amber glass with crisp typographic hierarchy.',
+        challenge: 'Creating instant SKU differentiation across 8 nocturnal scents while maintaining a cohesive luxury collector’s aesthetic.',
+        typography: {
+          display: 'Cormorant Garamond Bold & Italic Subtitles',
+          body: 'Structured Botanical Distillation Data Grid'
+        },
+        palette: [
+          { name: 'Deep Emerald', hex: '#132620' },
+          { name: 'Parchment Cream', hex: '#F3EFE8' },
+          { name: 'Burnished Brass', hex: '#B89558' },
+          { name: 'Amber Glass', hex: '#6E350E' }
+        ],
+        finishes: [
+          'Waterproof Velvet-Touch Matte Paper',
+          'Spot Gloss UV Botanical Silhouette',
+          'Brass Foil Numbering & Batch Stamp',
+          '1200 GSM Linen-Wrapped Presentation Box'
+        ]
+      },
+      {
+        id: 'solis-botanical-serum',
+        title: 'Maison Solis — Luxury Skincare Refresh',
+        subtitle: 'Complete Brand Identity Overhaul & 12-SKU Packaging Architecture',
+        categories: ['skincare', 'rebrand'],
+        categoryLabel: 'Skincare & Brand Refresh',
+        year: '2025',
+        client: 'Maison Solis Botaniques',
+        imageUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=85',
+        fallbackUrl: 'https://images.pexels.com/photos/3735657/pexels-photo-3735657.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        labelTag: 'BOTANICAL ELIXIR • SERUM',
+        labelTitle: 'MAISON SOLIS',
+        summary: 'A full brand identity refresh transforming an organic skincare line into a flagship luxury retail collection with cohesive boxes and labels.',
+        challenge: 'Replacing cluttered legacy labels with an editorial grid system, custom monogram, and sustainable tactile cartons.',
+        typography: {
+          display: 'Cormorant Garamond Classical Serif',
+          body: 'Plus Jakarta Sans Regulatory & Ingredient System'
+        },
+        palette: [
+          { name: 'Forest Moss', hex: '#1D352B' },
+          { name: 'Alabaster Silk', hex: '#FAF8F5' },
+          { name: 'Champagne Gold', hex: '#B89558' },
+          { name: 'Warm Stone', hex: '#D8CFC0' }
+        ],
+        finishes: [
+          'FSC-Certified Uncoated Cotton Board',
+          'Gold Foil Wordmark & Border Frame',
+          'Blind Embossed Emblem Seal',
+          'Press-Ready CMYK + Pantone Spot Separations'
+        ]
+      }
+    ];
+
+    // Render Case Study Cards with Real Perfume Photos & Interactive Hover Motion
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? caseStudies
+        : caseStudies.filter(item => item.categories.includes(filter));
+
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article class="group bg-alabaster rounded-3xl border border-obsidian/10 p-5 sm:p-7 shadow-card hover:shadow-atelier hover:border-champagne/70 hover:-translate-y-1.5 transition-all duration-500 flex flex-col justify-between">
+          <div>
+            <!-- Real High-Res Perfume Photography Container with Hover Zoom & Floating Label Badge -->
+            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-obsidian">
+              <img
+                src="${project.imageUrl}"
+                onerror="this.src='${project.fallbackUrl}'"
+                alt="${project.title} — Designed by Laiba Mughal"
+                class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent"></div>
+
+              <!-- Designer Credit Tag -->
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/70 backdrop-blur-md border border-champagne/40 text-[10px] uppercase tracking-[0.2em] text-champagneLight">
+                Laiba Mughal
+              </span>
+
+              <!-- Tactile Label Preview Overlay on Photo -->
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 rounded-xl bg-alabaster/95 backdrop-blur-md px-4 py-3 border border-champagne/60 flex items-center justify-between shadow-lg transform group-hover:-translate-y-1 transition-transform duration-300">
+                <div>
+                  <p class="text-[8.5px] uppercase tracking-[0.25em] text-champagne font-semibold">${project.labelTag}</p>
+                  <p class="font-serif text-base font-bold tracking-wider text-obsidian">${project.labelTitle}</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-slateWarm font-medium">Foil &amp; Cotton</span>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold">
+              <span>${project.categoryLabel}</span>
+              <span class="text-slateWarm font-normal">${project.year}</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-2 group-hover:text-emeraldDeep transition-colors">
+              ${project.title}
+            </h3>
+            <p class="text-xs uppercase tracking-[0.14em] text-slateWarm mt-1">
+              ${project.subtitle}
+            </p>
+            <p class="text-sm text-slateWarm/90 mt-3 leading-relaxed">
+              ${project.summary}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-obsidian/10 flex items-center justify-between">
+            <div class="flex items-center gap-1.5" aria-label="Color palette swatches">
+              ${project.palette.map(swatch => `
+                <span class="w-4 h-4 rounded-full border border-obsidian/15" style="background-color: ${swatch.hex};" title="${swatch.name}"></span>
+              `).join('')}
+            </div>
+
+            <button type="button" onclick="openCaseModal('${project.id}')"
+              class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-obsidian group-hover:text-champagne transition-colors">
+              Inspect Specs &amp; Finishes
+              <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderProjects();
+
+    // Filter Buttons Interaction
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-obsidian', 'text-alabaster', 'active');
+          b.classList.add('bg-ivory', 'text-obsidian/80');
+        });
+        btn.classList.remove('bg-ivory', 'text-obsidian/80');
+        btn.classList.add('bg-obsidian', 'text-alabaster', 'active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Case Study Detail Modal Logic
+    const caseModal = document.getElementById('caseModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    window.openCaseModal = function(projectId) {
+      const p = caseStudies.find(item => item.id === projectId);
+      if (!p) return;
+
+      modalBody.innerHTML = `
+        <div class="space-y-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold">${p.categoryLabel} • Designed by Laiba Mughal (${p.year})</p>
+            <h2 id="modalTitle" class="font-serif text-3xl sm:text-5xl font-semibold text-obsidian mt-1">${p.title}</h2>
+            <p class="text-sm text-slateWarm mt-1">${p.subtitle} — Client: <strong>${p.client}</strong></p>
+          </div>
+
+          <div class="relative h-72 sm:h-96 rounded-2xl overflow-hidden border border-champagne/40 shadow-lg">
+            <img src="${p.imageUrl}" onerror="this.src='${p.fallbackUrl}'" alt="${p.title}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 px-4 py-2 rounded-xl bg-alabaster/95 border border-champagne text-xs font-serif font-semibold tracking-wider text-obsidian">
+              ${p.labelTitle} — ${p.labelTag}
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="text-xs uppercase tracking-[0.2em] text-obsidian font-semibold mb-3">Curated Color &amp; Material Palette</h4>
+              <div class="grid grid-cols-2 gap-3">
+                ${p.palette.map(c => `
+                  <div class="flex items-center gap-3 p-2.5 rounded-xl bg-ivory border border-obsidian/10">
+                    <span class="w-8 h-8 rounded-lg shrink-0 border border-obsidian/15" style="background-color: ${c.hex};"></span>
+                    <div>
+                      <p class="text-xs font-semibold text-obsidian">${c.name}</p>
+                      <p class="text-[11px] text-slateWarm uppercase">${c.hex}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs uppercase tracking-[0.2em] text-obsidian font-semibold mb-3">Print &amp; Finishing Specifications</h4>
+              <ul class="space-y-2">
+                ${p.finishes.map(f => `
+                  <li class="flex items-center gap-2.5 text-sm text-slateWarm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      caseModal.classList.remove('hidden');
+      caseModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeCaseModal() {
+      caseModal.classList.add('hidden');
+      caseModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) closeCaseModal();
+    });
+
+    // Interactive Label & Packaging Customizer Studio Logic
+    const brandInput = document.getElementById('brandInput');
+    const productInput = document.getElementById('productInput');
+    const volumeInput = document.getElementById('volumeInput');
+
+    const mockBrandText = document.getElementById('mockBrandText');
+    const mockProductText = document.getElementById('mockProductText');
+    const mockVolumeText = document.getElementById('mockVolumeText');
+
+    const mockShoulder = document.getElementById('mockShoulder');
+    const mockBody = document.getElementById('mockBody');
+    const mockLabel = document.getElementById('mockLabel');
+    const mockInnerFrame = document.getElementById('mockInnerFrame');
+    const mockKicker = document.getElementById('mockKicker');
+    const mockCollar = document.getElementById('mockCollar');
+    const specReadout = document.getElementById('specReadout');
+
+    let studioState = {
+      vesselClass: 'vessel-amber',
+      vesselName: 'Amber Glass',
+      paperClass: 'paper-cotton',
+      paperName: 'Ivory Cotton',
+      foilHex: '#B89558',
+      foilName: 'Champagne Gold'
+    };
+
+    function updateSpecReadout() {
+      specReadout.textContent = `Spec: ${studioState.vesselName} • ${studioState.paperName} • ${studioState.foilName} Foil`;
+    }
+
+    brandInput.addEventListener('input', () => {
+      mockBrandText.textContent = brandInput.value.trim() || 'ATELIER';
+    });
+
+    productInput.addEventListener('input', () => {
+      mockProductText.textContent = productInput.value.trim() || 'Botanical Reserve';
+    });
+
+    volumeInput.addEventListener('input', () => {
+      mockVolumeText.textContent = volumeInput.value.trim() || '30 ML • 1.0 FL. OZ';
+    });
+
+    // Vessel switch
+    const vesselBtns = document.querySelectorAll('.vessel-btn');
+    vesselBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        vesselBtns.forEach(b => {
+          b.classList.remove('active', 'border-champagne', 'bg-obsidian', 'text-alabaster');
+          b.classList.add('border-obsidian/15', 'bg-ivory', 'text-obsidian');
+        });
+        btn.classList.add('active', 'border-champagne', 'bg-obsidian', 'text-alabaster');
+        btn.classList.remove('border-obsidian/15', 'bg-ivory', 'text-obsidian');
+
+        mockShoulder.classList.remove(studioState.vesselClass);
+        mockBody.classList.remove(studioState.vesselClass);
+        studioState.vesselClass = btn.dataset.vessel;
+        studioState.vesselName = btn.textContent.trim();
+        mockShoulder.classList.add(studioState.vesselClass);
+        mockBody.classList.add(studioState.vesselClass);
+        updateSpecReadout();
+      });
+    });
+
+    // Paper stock switch
+    const paperBtns = document.querySelectorAll('.paper-btn');
+    paperBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        paperBtns.forEach(b => {
+          b.classList.remove('active', 'border-champagne', 'bg-obsidian', 'text-alabaster');
+          b.classList.add('border-obsidian/15', 'bg-ivory', 'text-obsidian');
+        });
+        btn.classList.add('active', 'border-champagne', 'bg-obsidian', 'text-alabaster');
+        btn.classList.remove('border-obsidian/15', 'bg-ivory', 'text-obsidian');
+
+        mockLabel.classList.remove(studioState.paperClass);
+        studioState.paperClass = btn.dataset.paper;
+        studioState.paperName = btn.textContent.trim();
+        mockLabel.classList.add(studioState.paperClass);
+        updateSpecReadout();
+      });
+    });
+
+    // Foil switch
+    const foilBtns = document.querySelectorAll('.foil-btn');
+    foilBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        foilBtns.forEach(b => {
+          b.classList.remove('active', 'border-champagne');
+          b.classList.add('border-obsidian/15');
+        });
+        btn.classList.add('active', 'border-champagne');
+        btn.classList.remove('border-obsidian/15');
+
+        studioState.foilHex = btn.dataset.foil;
+        studioState.foilName = btn.dataset.foilName;
+
+        mockLabel.style.borderColor = studioState.foilHex;
+        mockInnerFrame.style.borderColor = studioState.foilHex;
+        mockKicker.style.color = studioState.foilHex;
+        mockCollar.style.backgroundColor = studioState.foilHex;
+        updateSpecReadout();
+      });
+    });
+
+    // Reset studio
+    document.getElementById('resetStudioBtn').addEventListener('click', () => {
+      brandInput.value = 'LAIBA MUGHAL';
+      productInput.value = 'Velvet Oud & Saffron';
+      volumeInput.value = 'EXTRAIT DE PARFUM • 100 ML';
+      mockBrandText.textContent = 'LAIBA MUGHAL';
+      mockProductText.textContent = 'Velvet Oud & Saffron';
+      mockVolumeText.textContent = 'EXTRAIT DE PARFUM • 100 ML';
+      vesselBtns[0].click();
+      paperBtns[0].click();
+      foilBtns[0].click();
+    });
+
+    // Smooth Scroll-Reveal Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal-up');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Copy Email to Clipboard (using execCommand fallback for iframe compatibility)
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = document.getElementById('emailText').textContent.trim();
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    });
+
+    // Inquiry Form Submission Feedback
+    const inquiryForm = document.getElementById('inquiryForm');
+    const formFeedback = document.getElementById('formFeedback');
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      inquiryForm.reset();
+    });
+  </script>
+</body>
+</html>
